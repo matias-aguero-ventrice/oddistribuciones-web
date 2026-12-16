@@ -419,7 +419,7 @@ body.has-bar{padding-bottom:110px}
 @media(max-width:640px){.nf-t{font-size:16px}.nf-cats{margin-top:28px}}
 
 /* táctil ancho (celu acostado, tablet): links del menú con área de toque de 44px */
-@media (pointer:coarse) and (min-width:761px){.nav a{padding:12px 0}.rail a{min-height:44px}}
+@media (pointer:coarse) and (min-width:761px){.nav a{padding:12px 0;min-height:44px;display:inline-flex;align-items:center}.nav .nav-cta{display:none}.rail a{min-height:44px}}
 @media (pointer:coarse){.catnav a{min-height:44px;display:inline-flex;align-items:center}}
 
 /* tablet vertical (761–960px): encabezado en una sola línea */
