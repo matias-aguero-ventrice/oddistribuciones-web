@@ -26,6 +26,11 @@
 </head>
 <body data-wa="5492644607864">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B4E9A"/><stop offset="1" stop-color="#0A2347"/></linearGradient>
+<linearGradient id="gW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#CFE3F2"/></linearGradient>
+<pattern id="grime" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#3A3424"/><circle cx="3" cy="4" r="2" fill="#5C5034"/><circle cx="10" cy="9" r="2.6" fill="#2A251A"/><circle cx="11" cy="2" r="1" fill="#6E6040"/></pattern>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="rgba(59,169,201,.35)"/></pattern>
 <symbol id="i-drop" viewBox="0 0 48 48"><path d="M24 6C24 6 10 22 10 31a14 14 0 0 0 28 0C38 22 24 6 24 6Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 32a6 6 0 0 0 6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
 <symbol id="i-leaf" viewBox="0 0 48 48"><path d="M10 38C10 18 22 8 40 8c0 18-10 30-28 30Z M10 38 26 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></symbol>
 <symbol id="i-soap" viewBox="0 0 48 48"><path d="M18 20h12a2 2 0 0 1 2 2v16a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4V22a2 2 0 0 1 2-2Z M21 20v-6h6v6 M21 14V9h9v3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></symbol>
@@ -44,88 +49,214 @@
 <a href="/catalogo">Catálogo</a><a href="/#comprar">Cómo comprar</a><a href="/#nosotros">Nosotros</a><a href="/#contacto">Contacto</a>
 </nav>
 <a class="btn btn-green" href="/catalogo">Pedir cotización</a>
+<i class="hp" aria-hidden="true"></i>
 <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
 </div>
 </header>
 
 <main id="main">
-<section class="hero" id="inicio">
-<div class="bubbles" aria-hidden="true"><i class="bub"></i><i class="bub"></i><i class="bub"></i><i class="bub"></i><i class="bub"></i><i class="bub"></i><i class="bub"></i></div>
-<i class="corner l" aria-hidden="true"></i><i class="corner r" aria-hidden="true"></i>
-<div class="wrap hero-grid">
-<div class="stack">
-<p class="mono eyebrow g" style="margin:0">// 01 · Distribuidora de higiene profesional · San Juan</p>
+<section class="intro" id="inicio" aria-label="Presentación">
+<div class="stage">
+<canvas class="fx" aria-hidden="true"></canvas>
+<div class="sweep" aria-hidden="true"></div>
+<div class="hud"><i class="corner l" aria-hidden="true"></i><i class="corner r" aria-hidden="true"></i>
+<div class="hud-top wrap"><span class="mono" style="color:#8CA3C4">// ODD · Sistema de higiene profesional</span><nav class="scene-nav" aria-label="Escenas de la presentación"><button type="button"><b>00</b><span>Inicio</span></button><button type="button"><b>01</b><span>Superficie</span></button><button type="button"><b>02</b><span>Línea Zero</span></button><button type="button"><b>03</b><span>Manos</span></button><button type="button"><b>04</b><span>Protección</span></button><button type="button"><b>05</b><span>Entrega</span></button></nav></div>
+<div class="hud-bot wrap"><span class="mono count"><b>00</b> / 05</span><div class="prog" aria-hidden="true"><i></i></div><a class="mono skip-intro" href="#sectores">Saltar intro ↓</a></div></div>
+<article class="scene" id="escena-0" style="--c:#3BA9C9" aria-label="Inicio">
+<div class="wrap scene-grid">
+<div class="txt">
+<p class="mono lbl">// 00 · Distribuidora de higiene profesional · San Juan</p>
 <h1 class="disp">Limpio.<br><span class="a">Desinfectado.</span><br><span class="g">Entregado.</span></h1>
-<p class="lead">Productos de higiene profesional para empresas, escuelas, cocinas, industria y salud. Con asesoramiento técnico y entrega a domicilio.</p>
+<p class="desc">Productos de higiene profesional para empresas, escuelas, cocinas, industria y salud. Con asesoramiento técnico y entrega a domicilio.</p>
 <div class="row"><a class="btn btn-green" href="/catalogo">Armar mi consulta</a><a class="btn btn-line" href="#comprar">Cómo comprar</a></div>
+<p class="mono cue"><i aria-hidden="true"></i>Deslizá para ver el sistema</p>
 </div>
-<div class="ring" aria-hidden="true">
-<svg viewBox="0 0 520 520"><g class="spin"><circle cx="260" cy="260" r="236" fill="none" stroke="#3BA9C9" stroke-width="2" stroke-dasharray="2 12" opacity=".8"/><circle cx="260" cy="260" r="200" fill="none" stroke="#80C040" stroke-width="3" stroke-dasharray="90 30 20 30"/></g><g class="spinr"><circle cx="260" cy="260" r="160" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 8" opacity=".6"/></g><circle cx="260" cy="260" r="118" fill="#0E3170" stroke="#3BA9C9" stroke-width="3"/><text x="260" y="284" text-anchor="middle" font-family="Big Shoulders Display,Arial Narrow,sans-serif" font-weight="900" font-size="104" fill="#fff">odd</text><text x="260" y="316" text-anchor="middle" font-family="DM Mono,monospace" font-size="12" letter-spacing="4" fill="#80C040">PROFESIONALES EN HIGIENE</text></svg>
-<span class="chip c1 mono">Amonios cuaternarios</span><span class="chip c2 mono">Línea Zero · biodegradable</span><span class="chip c3 mono">Cocinas HACCP</span>
+<div class="vis" aria-hidden="true"><svg viewBox="0 0 520 520"><g class="spin"><circle cx="260" cy="260" r="236" fill="none" stroke="#3BA9C9" stroke-width="2" stroke-dasharray="2 12" opacity=".8"/><circle cx="260" cy="260" r="200" fill="none" stroke="#80C040" stroke-width="3" stroke-dasharray="90 30 20 30"/></g><g class="spinr"><circle cx="260" cy="260" r="160" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 8" opacity=".6"/></g><circle cx="260" cy="260" r="118" fill="#0E3170" stroke="#3BA9C9" stroke-width="3" filter="url(#glow)"/><text x="260" y="284" text-anchor="middle" font-family="Big Shoulders Display,Arial Narrow,sans-serif" font-weight="900" font-size="104" fill="#fff">odd</text><text x="260" y="316" text-anchor="middle" font-family="DM Mono,monospace" font-size="12" letter-spacing="4" fill="#80C040">PROFESIONALES EN HIGIENE</text></svg><span class="chip c1 mono">Amonios cuaternarios</span><span class="chip c2 mono">Línea Zero · biodegradable</span><span class="chip c3 mono">Cocinas HACCP</span></div>
 </div>
+<span class="big-n" aria-hidden="true">00</span>
+</article>
+<article class="scene" id="escena-1" style="--c:#3BA9C9" aria-label="Superficie">
+<div class="wrap scene-grid">
+<div class="txt">
+<p class="mono lbl">// 01. Superficie</p>
+<h2 class="disp">Desinfectar<br><span class="a">de verdad.</span></h2>
+<p class="desc">Desinfectantes para cocinas HACCP, baños, consultorios e industria alimentaria. Te indicamos cuál usar y cómo dosificarlo.</p>
+<ul class="spec mono"><li>Amonios cuaternarios</li><li>Clorados</li><li>Peróxido</li><li>Ácido peracético</li><li>Ácido láctico</li></ul>
+<a class="more-l" href="/catalogo#desinfectantes">Ver desinfectantes →</a>
 </div>
+<div class="vis" aria-hidden="true"><svg viewBox="0 0 400 400"><g filter="url(#glow)">
+<rect x="20" y="364" width="360" height="22" rx="4" fill="url(#grime)"/>
+<rect class="wipe" x="20" y="364" width="360" height="22" rx="4" fill="#DDF3FA"/>
+<path d="M126 176h100q16 0 16 16v136q0 24-24 24h-84q-24 0-24-24V192q0-16 16-16Z" fill="url(#gB)" stroke="#3BA9C9" stroke-width="3"/>
+<rect x="150" y="146" width="52" height="30" rx="4" fill="#0E3170" stroke="#3BA9C9" stroke-width="3"/>
+<path d="M140 146V116q0-24 24-24h76l40 12v22l-40 8h-24v12Z" fill="#80C040" stroke="#B9E58A" stroke-width="2"/>
+<path d="M196 146q-8 26 6 44l12-5q-9-16-3-39Z" fill="#80C040"/>
+<rect x="278" y="104" width="12" height="16" rx="3" fill="#B9E58A"/>
+<text x="176" y="270" text-anchor="middle" font-family="Big Shoulders Display,Arial Narrow,sans-serif" font-weight="900" font-size="54" fill="#fff">odd</text>
+<text x="176" y="292" text-anchor="middle" font-family="DM Mono,monospace" font-size="10" letter-spacing="3" fill="#80C040">DESINFECTANTE</text>
+</g>
+<g class="mist" fill="#BFEFFF"><circle cx="296" cy="112" r="4" style="--dx:70px;--dy:-36px"/><circle cx="296" cy="112" r="3" style="--dx:92px;--dy:-6px;animation-delay:.2s"/><circle cx="296" cy="112" r="5" style="--dx:80px;--dy:26px;animation-delay:.4s"/><circle cx="296" cy="112" r="2.5" style="--dx:56px;--dy:-58px;animation-delay:.6s"/><circle cx="296" cy="112" r="3.5" style="--dx:100px;--dy:44px;animation-delay:.8s"/><circle cx="296" cy="112" r="2" style="--dx:64px;--dy:8px;animation-delay:1s"/><circle cx="296" cy="112" r="4" style="--dx:88px;--dy:-24px;animation-delay:1.2s"/><circle cx="296" cy="112" r="3" style="--dx:74px;--dy:52px;animation-delay:1.4s"/></g>
+<g stroke="#D3E0EC" stroke-width="1.2" fill="none"><path d="M284 96 304 62h92"/><path d="M110 250 70 222H20"/></g><circle cx="284" cy="96" r="4" fill="#80C040"/><circle cx="110" cy="250" r="4" fill="#80C040"/>
+<text class="callout" x="396" y="54" text-anchor="end">PULVERIZADOR</text><text class="callout" x="20" y="214">PRINCIPIO ACTIVO</text>
+</svg></div>
+</div>
+<span class="big-n" aria-hidden="true">01</span>
+</article>
+<article class="scene" id="escena-2" style="--c:#80C040" aria-label="Línea Zero">
+<div class="wrap scene-grid">
+<div class="txt">
+<p class="mono lbl">// 02. Línea Zero</p>
+<h2 class="disp">Limpia fuerte.<br><span class="g">Se degrada.</span></h2>
+<p class="desc">La línea biodegradable para la limpieza diaria de tu empresa o institución.</p>
+<ul class="spec mono"><li>Desengrasante</li><li>Multiusos</li><li>Antisarro</li><li>Limpiapisos</li><li>Biodegradable</li></ul>
+<a class="more-l" href="/catalogo#zero">Ver Línea Zero →</a>
+</div>
+<div class="vis" aria-hidden="true"><svg viewBox="0 0 400 400"><g filter="url(#glow)">
+<path d="M128 150q0-22 22-22h34V96h44v32h22q42 0 42 42v166q0 22-22 22H150q-22 0-22-22Z" fill="url(#gW)" stroke="#80C040" stroke-width="3"/>
+<path d="M250 128q48 0 48 48v24h-20v-22q0-30-28-30Z" fill="#CFE3F2" stroke="#80C040" stroke-width="2"/>
+<rect x="180" y="80" width="52" height="22" rx="5" fill="#80C040"/>
+<rect x="150" y="214" width="130" height="92" rx="10" fill="#80C040"/>
+<text x="215" y="268" text-anchor="middle" font-family="Big Shoulders Display,Arial Narrow,sans-serif" font-weight="900" font-size="50" fill="#061631">ZERO</text>
+<text x="215" y="290" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" letter-spacing="2" fill="#061631">BIODEGRADABLE</text>
+</g>
+<g class="orbit"><g fill="#80C040" stroke="#B9E58A" stroke-width="1.5">
+<path d="M40 120q22-30 56-24q-8 34-56 24Z"/><path d="M330 300q26-26 58-16q-12 32-58 16Z"/><path d="M300 40q10-34 44-38q2 34-44 38Z"/><path d="M60 330q4-34 36-44q8 32-36 44Z"/></g></g>
+<g stroke="#D3E0EC" stroke-width="1.2" fill="none"><path d="M206 92 240 40h96"/><path d="M128 196 96 170H20"/></g><circle cx="206" cy="92" r="4" fill="#3BA9C9"/><circle cx="128" cy="196" r="4" fill="#3BA9C9"/>
+<text class="callout" x="244" y="34">LÍNEA ZERO</text><text class="callout" x="20" y="162">MULTIUSOS</text>
+</svg></div>
+</div>
+<span class="big-n" aria-hidden="true">02</span>
+</article>
+<article class="scene" id="escena-3" style="--c:#3BA9C9" aria-label="Manos">
+<div class="wrap scene-grid">
+<div class="txt">
+<p class="mono lbl">// 03. Manos</p>
+<h2 class="disp">Higiene en<br><span class="a">cada pulso.</span></h2>
+<p class="desc">Alcohol en gel, jabón desinfectante y dispensadores. Instalamos y mantenemos los dispensadores.</p>
+<ul class="spec mono"><li>Alcohol en gel</li><li>Jabón desinfectante</li><li>Dispensadores</li><li>Non Touch para toalla en rollo</li></ul>
+<a class="more-l" href="/catalogo#manos">Ver higiene de manos →</a>
+</div>
+<div class="vis" aria-hidden="true"><svg viewBox="0 0 400 400"><g filter="url(#glow)">
+<rect x="120" y="40" width="160" height="196" rx="26" fill="url(#gW)" stroke="#3BA9C9" stroke-width="3"/>
+<rect x="150" y="70" width="100" height="74" rx="12" fill="#0E3170"/>
+<rect x="156" y="96" width="88" height="42" rx="8" fill="#3BA9C9" opacity=".75"/>
+<text x="200" y="88" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" letter-spacing="2" fill="#D3E0EC">GEL · JABÓN</text>
+<g class="press"><rect x="146" y="170" width="108" height="40" rx="14" fill="#80C040" stroke="#B9E58A" stroke-width="2"/><text x="200" y="196" text-anchor="middle" font-family="Big Shoulders Display,Arial Narrow,sans-serif" font-weight="900" font-size="22" fill="#061631">PUSH</text></g>
+<rect x="190" y="236" width="20" height="18" rx="4" fill="#CFE3F2" stroke="#3BA9C9" stroke-width="2"/>
+</g>
+<path class="drop" d="M200 258c0 0-12 16-12 24a12 12 0 0 0 24 0c0-8-12-24-12-24Z" fill="#BFEFFF"/>
+<ellipse class="ripple" cx="200" cy="364" rx="46" ry="10" fill="none" stroke="#3BA9C9" stroke-width="2.5"/>
+<path d="M120 352q80 34 160 0" fill="none" stroke="#3BA9C9" stroke-width="2" opacity=".5"/>
+<g stroke="#D3E0EC" stroke-width="1.2" fill="none"><path d="M250 106 300 76h80"/><path d="M146 190 90 228H20"/></g><circle cx="250" cy="106" r="4" fill="#80C040"/><circle cx="146" cy="190" r="4" fill="#80C040"/>
+<text class="callout" x="300" y="68">RECARGA</text><text class="callout" x="20" y="248">PULSADOR</text>
+</svg></div>
+</div>
+<span class="big-n" aria-hidden="true">03</span>
+</article>
+<article class="scene" id="escena-4" style="--c:#80C040" aria-label="Protección">
+<div class="wrap scene-grid">
+<div class="txt">
+<p class="mono lbl">// 04. Protección</p>
+<h2 class="disp">Primero,<br><span class="g">tu equipo.</span></h2>
+<p class="desc">Protección personal para limpieza, salud e industria.</p>
+<ul class="spec mono"><li>Guantes de nitrilo</li><li>Guantes de látex</li><li>Barbijos 3 capas</li><li>Máscaras faciales</li></ul>
+<a class="more-l" href="/catalogo#proteccion">Ver protección →</a>
+</div>
+<div class="vis" aria-hidden="true"><svg viewBox="0 0 400 400"><g filter="url(#glow)">
+<g class="float"><path transform="translate(40 70) scale(5.2)" d="M16 42V26l-4-8a2 2 0 0 1 3.5-2L19 22V10a2 2 0 0 1 4 0v10V8a2 2 0 0 1 4 0v12V10a2 2 0 0 1 4 0v12 M31 22v-6a2 2 0 0 1 4 0v14c0 7-4 12-9 12H16Z" fill="#2F6FD6" stroke="#9FD3FF" stroke-width=".5" stroke-linejoin="round"/></g>
+<g class="float b"><rect x="214" y="176" width="156" height="96" rx="34" fill="url(#gW)" stroke="#80C040" stroke-width="3"/>
+<path d="M228 204h128M224 224h136M228 244h128" stroke="#9DB8D4" stroke-width="2"/>
+<path d="M214 196q-26 4-26 28t26 30M370 196q26 4 26 28t-26 30" fill="none" stroke="#CFE3F2" stroke-width="3"/></g>
+</g>
+<g stroke="#D3E0EC" stroke-width="1.2" fill="none"><path d="M110 150 70 110H20"/><path d="M330 272 350 320h40"/></g><circle cx="110" cy="150" r="4" fill="#80C040"/><circle cx="330" cy="272" r="4" fill="#80C040"/>
+<text class="callout" x="20" y="102">NITRILO · LÁTEX</text><text class="callout" x="300" y="340" text-anchor="start">3 CAPAS</text>
+</svg></div>
+</div>
+<span class="big-n" aria-hidden="true">04</span>
+</article>
+<article class="scene" id="escena-5" style="--c:#3BA9C9" aria-label="Entrega">
+<div class="wrap scene-grid">
+<div class="txt">
+<p class="mono lbl">// 05. Entrega</p>
+<h2 class="disp">Pedilo.<br><span class="g">Te lo llevamos.</span></h2>
+<p class="desc">Armá tu consulta, te cotizamos por WhatsApp y lo entregamos en tu empresa.</p>
+<ul class="spec mono"><li>Rivadavia · San Juan</li><li>Entrega a domicilio</li><li>Asesoramiento sin costo</li></ul>
+<div class="row"><a class="btn btn-green" href="/catalogo">Armar mi consulta</a><a class="btn btn-line" href="#contacto">Contacto</a></div>
+</div>
+<div class="vis" aria-hidden="true"><svg viewBox="0 0 400 400"><rect x="10" y="10" width="380" height="380" rx="24" fill="url(#dots)"/>
+<path id="ruta" d="M70 320C150 300 120 190 200 190S270 90 330 80" fill="none" stroke="#3BA9C9" stroke-width="3" class="dash" filter="url(#glow)"/>
+<circle r="10" fill="#80C040" filter="url(#glow)"><animateMotion dur="4.5s" repeatCount="indefinite" path="M70 320C150 300 120 190 200 190S270 90 330 80"/></circle>
+<g filter="url(#glow)"><circle cx="70" cy="320" r="14" fill="#0E3170" stroke="#80C040" stroke-width="3"/><path d="M330 46c-14 0-24 10-24 23 0 17 24 37 24 37s24-20 24-37c0-13-10-23-24-23Z" fill="#80C040"/><circle cx="330" cy="69" r="8" fill="#061631"/>
+<g transform="translate(40 230)"><path d="M0 18 30 4l30 14-30 14Z" fill="#CFE3F2"/><path d="M0 18v30l30 14V32Z" fill="#9DB8D4"/><path d="M60 18v30L30 62V32Z" fill="#7C93B5"/></g></g>
+<text class="callout" x="70" y="364" text-anchor="middle">ODD · RIVADAVIA</text><text class="callout" x="330" y="134" text-anchor="middle">TU EMPRESA</text>
+</svg></div>
+</div>
+<span class="big-n" aria-hidden="true">05</span>
+</article>
+</div>
+</section>
+
 <div class="tape-wrap" aria-hidden="true"><div class="tape mono"><span>Amonios cuaternarios ✕ Peróxido ✕ Ácido peracético ✕ Alcohol en gel ✕ Guantes de nitrilo ✕ Papel jumbo ✕ Dispensadores Non Touch ✕ Sistema DUMP ✕ Ácido láctico ✕ Elite Professional ✕ </span><span>Amonios cuaternarios ✕ Peróxido ✕ Ácido peracético ✕ Alcohol en gel ✕ Guantes de nitrilo ✕ Papel jumbo ✕ Dispensadores Non Touch ✕ Sistema DUMP ✕ Ácido láctico ✕ Elite Professional ✕ </span></div></div>
-</section>
-<svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V30C1320 70 1200 70 1080 40S840 0 720 30 480 72 360 44 120 4 0 34Z" fill="#F4F8FB"/></svg>
+<svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" style="background:var(--ink)"><path d="M0 80H1440V30C1320 70 1200 70 1080 40S840 0 720 30 480 72 360 44 120 4 0 34Z" fill="#F4F8FB"/></svg>
 
-<section class="wrap sec" style="padding-bottom:0" aria-labelledby="t-sectores">
+<section class="wrap sec" id="sectores" data-rail="Sectores" style="padding-bottom:0" aria-labelledby="t-sectores">
 <p class="mono eyebrow" style="margin:0" id="t-sectores">// 02 · Para quién trabajamos</p>
-<div class="chips"><span>Oficinas</span><span>Escuelas</span><span>Gastronomía</span><span>Industria alimentaria</span><span>Minería</span><span>Salud</span><span>Consultorios odontológicos</span></div>
+<div class="chips rv"><span>Oficinas</span><span>Escuelas</span><span>Gastronomía</span><span>Industria alimentaria</span><span>Minería</span><span>Salud</span><span>Consultorios odontológicos</span></div>
 </section>
 
-<section class="wrap sec" id="catalogo" aria-labelledby="t-cat">
+<section class="wrap sec" id="catalogo" data-rail="Catálogo" aria-labelledby="t-cat">
 <p class="mono eyebrow" style="margin:0">// 03 · Catálogo</p>
-<h2 class="disp h2" id="t-cat" style="max-width:15ch">Elegí lo que necesitás. Nosotros te cotizamos.</h2>
+<h2 class="disp h2 rv" id="t-cat" style="max-width:15ch">Elegí lo que necesitás. Nosotros te cotizamos.</h2>
 <p class="sub">Armá tu consulta, mandala por WhatsApp y te respondemos con precio por caja, pack o volumen.</p>
 <div class="grid g3" style="margin-top:36px">
-<a class="card" href="/catalogo#desinfectantes"><div class="top"><span class="num">01</span><span class="mono tag">Superficies</span></div><div class="icon"><svg aria-hidden="true"><use href="#i-drop"/></svg></div><h3 class="disp">Desinfectantes y limpieza</h3><p>Para superficies, cocinas HACCP, baños y consultorios odontológicos.</p><span class="more">Ver productos →</span></a>
-<a class="card" href="/catalogo#zero"><div class="top"><span class="num">02</span><span class="mono tag">Biodegradable</span></div><div class="icon"><svg aria-hidden="true"><use href="#i-leaf"/></svg></div><h3 class="disp">Línea Zero</h3><p>Limpieza profesional biodegradable.</p><span class="more">Ver productos →</span></a>
-<a class="card" href="/catalogo#manos"><div class="top"><span class="num">03</span><span class="mono tag">Manos</span></div><div class="icon"><svg aria-hidden="true"><use href="#i-soap"/></svg></div><h3 class="disp">Higiene de manos</h3><p>Alcohol en gel, jabón y dispensadores.</p><span class="more">Ver productos →</span></a>
-<a class="card" href="/catalogo#papel"><div class="top"><span class="num">04</span><span class="mono tag">Papel</span></div><div class="icon"><svg aria-hidden="true"><use href="#i-roll"/></svg></div><h3 class="disp">Papel higiénico y secado</h3><p>Para baños y cocinas de uso institucional.</p><span class="more">Ver productos →</span></a>
-<a class="card" href="/catalogo#proteccion"><div class="top"><span class="num">05</span><span class="mono tag">Protección</span></div><div class="icon"><svg aria-hidden="true"><use href="#i-glove"/></svg></div><h3 class="disp">Protección personal</h3><p>Para trabajo de limpieza, salud e industria.</p><span class="more">Ver productos →</span></a>
-<a class="card" href="/catalogo#sistemas"><div class="top"><span class="num">06</span><span class="mono tag">Sistemas</span></div><div class="icon"><svg aria-hidden="true"><use href="#i-bucket"/></svg></div><h3 class="disp">Equipos y accesorios</h3><p>Sistemas de limpieza profesional y accesorios.</p><span class="more">Ver productos →</span></a>
+<a class="card rv" style="--d:1" href="/catalogo#desinfectantes"><div class="top"><span class="num">01</span><span class="mono tag">Superficies</span></div><div class="icon"><svg aria-hidden="true"><use href="#i-drop"/></svg></div><h3 class="disp">Desinfectantes y limpieza</h3><p>Para superficies, cocinas HACCP, baños y consultorios odontológicos.</p><span class="more">Ver productos →</span></a>
+<a class="card rv" style="--d:2" href="/catalogo#zero"><div class="top"><span class="num">02</span><span class="mono tag">Biodegradable</span></div><div class="icon"><svg aria-hidden="true"><use href="#i-leaf"/></svg></div><h3 class="disp">Línea Zero</h3><p>Limpieza profesional biodegradable.</p><span class="more">Ver productos →</span></a>
+<a class="card rv" style="--d:0" href="/catalogo#manos"><div class="top"><span class="num">03</span><span class="mono tag">Manos</span></div><div class="icon"><svg aria-hidden="true"><use href="#i-soap"/></svg></div><h3 class="disp">Higiene de manos</h3><p>Alcohol en gel, jabón y dispensadores.</p><span class="more">Ver productos →</span></a>
+<a class="card rv" style="--d:1" href="/catalogo#papel"><div class="top"><span class="num">04</span><span class="mono tag">Papel</span></div><div class="icon"><svg aria-hidden="true"><use href="#i-roll"/></svg></div><h3 class="disp">Papel higiénico y secado</h3><p>Para baños y cocinas de uso institucional.</p><span class="more">Ver productos →</span></a>
+<a class="card rv" style="--d:2" href="/catalogo#proteccion"><div class="top"><span class="num">05</span><span class="mono tag">Protección</span></div><div class="icon"><svg aria-hidden="true"><use href="#i-glove"/></svg></div><h3 class="disp">Protección personal</h3><p>Para trabajo de limpieza, salud e industria.</p><span class="more">Ver productos →</span></a>
+<a class="card rv" style="--d:0" href="/catalogo#sistemas"><div class="top"><span class="num">06</span><span class="mono tag">Sistemas</span></div><div class="icon"><svg aria-hidden="true"><use href="#i-bucket"/></svg></div><h3 class="disp">Equipos y accesorios</h3><p>Sistemas de limpieza profesional y accesorios.</p><span class="more">Ver productos →</span></a>
 </div>
 <div class="row" style="margin-top:36px"><a class="btn btn-ink" href="/catalogo">Ver catálogo completo</a></div>
 </section>
 
-<section class="dark" id="nosotros" aria-labelledby="t-why" style="padding-block:clamp(72px,9vw,112px) clamp(56px,8vw,88px)">
+<section class="dark" id="nosotros" data-rail="Por qué ODD" data-dark aria-labelledby="t-why" style="padding-block:clamp(72px,9vw,112px) clamp(56px,8vw,88px)">
 <svg class="zig" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V14L1404 30 1368 12 1332 32 1296 10 1260 30 1224 12 1188 32 1152 10 1116 30 1080 12 1044 32 1008 10 972 30 936 12 900 32 864 10 828 30 792 12 756 32 720 10 684 30 648 12 612 32 576 10 540 30 504 12 468 32 432 10 396 30 360 12 324 32 288 10 252 30 216 12 180 32 144 10 108 30 72 12 36 32 0 12Z" fill="#F4F8FB"/></svg>
 <div class="wrap">
 <p class="mono eyebrow" style="margin:0">// 04 · Por qué ODD</p>
-<h2 class="disp h2" id="t-why" style="max-width:16ch">No vendemos un bidón. <span style="color:var(--green)">Resolvemos tu higiene.</span></h2>
+<h2 class="disp h2 rv" id="t-why" style="max-width:16ch">No vendemos un bidón. <span style="color:var(--green)">Resolvemos tu higiene.</span></h2>
 <div class="grid g4" style="margin-top:40px">
-<div class="feat"><span class="l" aria-hidden="true">A</span><h3 class="disp">Asesoramiento técnico</h3><p>Te recomendamos qué usar, cómo dosificarlo y dónde, según tu rubro. Sin costo.</p></div>
-<div class="feat"><span class="l" aria-hidden="true">B</span><h3 class="disp">Entrega a domicilio</h3><p>Llevamos el pedido a tu empresa o institución. Consultanos por tu zona.</p></div>
-<div class="feat"><span class="l" aria-hidden="true">C</span><h3 class="disp">Financiación</h3><p>Opciones de pago para compras de volumen. Consultanos las condiciones.</p></div>
-<div class="feat"><span class="l" aria-hidden="true">D</span><h3 class="disp">Servicio de dispensadores</h3><p>Instalamos y mantenemos dispensadores de jabón, papel y alcohol en gel.</p></div>
+<div class="feat rv"><span class="l" aria-hidden="true">A</span><h3 class="disp">Asesoramiento técnico</h3><p>Te recomendamos qué usar, cómo dosificarlo y dónde, según tu rubro. Sin costo.</p></div>
+<div class="feat rv"><span class="l" aria-hidden="true">B</span><h3 class="disp">Entrega a domicilio</h3><p>Llevamos el pedido a tu empresa o institución. Consultanos por tu zona.</p></div>
+<div class="feat rv"><span class="l" aria-hidden="true">C</span><h3 class="disp">Financiación</h3><p>Opciones de pago para compras de volumen. Consultanos las condiciones.</p></div>
+<div class="feat rv"><span class="l" aria-hidden="true">D</span><h3 class="disp">Servicio de dispensadores</h3><p>Instalamos y mantenemos dispensadores de jabón, papel y alcohol en gel.</p></div>
 </div></div>
 </section>
 
-<section class="wrap sec" id="comprar" aria-labelledby="t-buy">
+<section class="wrap sec" id="comprar" data-rail="Cómo comprar" aria-labelledby="t-buy">
 <p class="mono eyebrow" style="margin:0">// 05 · Cómo comprar</p>
-<h2 class="disp h2" id="t-buy">Cuatro pasos. Cero vueltas.</h2>
+<h2 class="disp h2 rv" id="t-buy">Cuatro pasos. Cero vueltas.</h2>
 <div class="grid g4" style="margin-top:40px">
-<div class="step"><div class="bar"></div><span class="n" aria-hidden="true">01</span><h3 class="disp">Armá tu consulta</h3><p>Elegí productos en el catálogo y contanos tu rubro y volumen.</p></div>
-<div class="step"><div class="bar"></div><span class="n" aria-hidden="true">02</span><h3 class="disp">Recibí tu cotización</h3><p>Te respondemos por WhatsApp con precio y disponibilidad.</p></div>
-<div class="step"><div class="bar"></div><span class="n" aria-hidden="true">03</span><h3 class="disp">Confirmá y pagá</h3><p>Acordamos forma de pago y fecha de entrega.</p></div>
-<div class="step"><div class="bar"></div><span class="n" aria-hidden="true">04</span><h3 class="disp">Lo recibís en tu puerta</h3><p>Entrega a domicilio y soporte técnico después de la compra.</p></div>
+<div class="step rv"><div class="sbar"></div><span class="n" aria-hidden="true">01</span><h3 class="disp">Armá tu consulta</h3><p>Elegí productos en el catálogo y contanos tu rubro y volumen.</p></div>
+<div class="step rv"><div class="sbar"></div><span class="n" aria-hidden="true">02</span><h3 class="disp">Recibí tu cotización</h3><p>Te respondemos por WhatsApp con precio y disponibilidad.</p></div>
+<div class="step rv"><div class="sbar"></div><span class="n" aria-hidden="true">03</span><h3 class="disp">Confirmá y pagá</h3><p>Acordamos forma de pago y fecha de entrega.</p></div>
+<div class="step rv"><div class="sbar"></div><span class="n" aria-hidden="true">04</span><h3 class="disp">Lo recibís en tu puerta</h3><p>Entrega a domicilio y soporte técnico después de la compra.</p></div>
 </div>
 </section>
 
-<section class="mist sec" aria-labelledby="t-act">
+<section class="mist sec" id="en-accion" data-rail="En acción" aria-labelledby="t-act">
 <div class="wrap split">
 <div>
 <p class="mono eyebrow" style="margin:0">// 06 · En acción</p>
-<h2 class="disp h2" id="t-act" style="font-size:clamp(44px,6vw,88px)">Capacitamos. Estamos en la calle.</h2>
+<h2 class="disp h2 rv" id="t-act" style="font-size:clamp(44px,6vw,88px)">Capacitamos. Estamos en la calle.</h2>
 <p class="sub">Participamos en Expo Minera San Juan 2026 y dimos capacitaciones sobre manejo seguro de productos químicos junto a EP Consultora. Si tu equipo necesita una, consultanos.</p>
 </div>
-<div class="polaroids"><figure><svg aria-hidden="true"><use href="#i-photo"/></svg>Expo Minera San Juan 2026</figure><figure><svg aria-hidden="true"><use href="#i-photo"/></svg>Capacitación en manejo seguro de químicos</figure></div>
+<div class="polaroids rv"><figure><svg aria-hidden="true"><use href="#i-photo"/></svg>Expo Minera San Juan 2026</figure><figure><svg aria-hidden="true"><use href="#i-photo"/></svg>Capacitación en manejo seguro de químicos</figure></div>
 </div>
 </section>
 
-<section class="wrap sec" aria-labelledby="t-faq">
+<section class="wrap sec" id="preguntas" data-rail="Preguntas" aria-labelledby="t-faq">
 <div class="faq">
-<h2 class="disp h2" id="t-faq" style="font-size:clamp(44px,6vw,88px)">Lo que más nos preguntan</h2>
+<h2 class="disp h2 rv" id="t-faq" style="font-size:clamp(44px,6vw,88px)">Lo que más nos preguntan</h2>
 <div style="margin-top:28px">
 <details open><summary>¿Cuánto cuesta?</summary><p>Cotizamos por producto y volumen. Armá tu consulta y te pasamos el precio por caja, pack o por mayor.</p></details>
 <details><summary>¿Hacen envíos?</summary><p>Sí, entregamos a domicilio. Escribinos tu ubicación por WhatsApp y te confirmamos zona y costo.</p></details>
@@ -134,7 +265,7 @@
 </div></div>
 </section>
 </main>
-<footer class="contact" id="contacto">
+<footer class="contact" id="contacto" data-rail="Contacto" data-dark>
 <div class="wrap">
 <p class="mono eyebrow g" style="margin:0 0 12px">// 07 · Contacto</p>
 <h2 class="disp big">Hablemos de tu higiene.</h2>
@@ -153,5 +284,6 @@
 </div>
 <a class="wa" id="wa-float" href="#" rel="noopener" aria-label="Escribinos por WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
 <script src="/js/main.js" defer></script>
+<script src="/js/intro.js" defer></script>
 </body>
 </html>

@@ -25,6 +25,11 @@
 </head>
 <body data-wa="5492644607864">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B4E9A"/><stop offset="1" stop-color="#0A2347"/></linearGradient>
+<linearGradient id="gW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#CFE3F2"/></linearGradient>
+<pattern id="grime" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#3A3424"/><circle cx="3" cy="4" r="2" fill="#5C5034"/><circle cx="10" cy="9" r="2.6" fill="#2A251A"/><circle cx="11" cy="2" r="1" fill="#6E6040"/></pattern>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="rgba(59,169,201,.35)"/></pattern>
 <symbol id="i-drop" viewBox="0 0 48 48"><path d="M24 6C24 6 10 22 10 31a14 14 0 0 0 28 0C38 22 24 6 24 6Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 32a6 6 0 0 0 6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
 <symbol id="i-leaf" viewBox="0 0 48 48"><path d="M10 38C10 18 22 8 40 8c0 18-10 30-28 30Z M10 38 26 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></symbol>
 <symbol id="i-soap" viewBox="0 0 48 48"><path d="M18 20h12a2 2 0 0 1 2 2v16a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4V22a2 2 0 0 1 2-2Z M21 20v-6h6v6 M21 14V9h9v3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></symbol>
@@ -43,12 +48,13 @@
 <a href="/catalogo" aria-current="page">Catálogo</a><a href="/#comprar">Cómo comprar</a><a href="/#nosotros">Nosotros</a><a href="/#contacto">Contacto</a>
 </nav>
 <a class="btn btn-green" href="/catalogo">Pedir cotización</a>
+<i class="hp" aria-hidden="true"></i>
 <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
 </div>
 </header>
 
 <main id="main">
-<section class="page-hero"><div class="wrap">
+<section class="page-hero"><div class="bubbles" aria-hidden="true"><i class="bub"></i><i class="bub"></i><i class="bub"></i><i class="bub"></i><i class="bub"></i><i class="bub"></i><i class="bub"></i></div><i class="corner l" aria-hidden="true"></i><i class="corner r" aria-hidden="true"></i><div class="wrap" style="position:relative">
 <p class="mono eyebrow g" style="margin:0 0 14px">// 03 · Catálogo</p>
 <h1 class="disp">Todo para la higiene de tu empresa.</h1>
 <p class="lead" style="margin:20px 0 0;max-width:620px;color:var(--on-dark);font-size:19px;line-height:1.55">Marcá lo que necesitás y mandanos la consulta por WhatsApp. Te respondemos con precio y disponibilidad.</p>
@@ -57,61 +63,61 @@
 <section class="cat wrap" id="desinfectantes" aria-labelledby="h-desinfectantes">
 <div class="cat-head"><span class="num" aria-hidden="true">01</span><h2 class="disp" id="h-desinfectantes">Desinfectantes y limpieza</h2><p>Para superficies, cocinas HACCP, baños y consultorios odontológicos.</p></div>
 <div class="grid g3">
-<article class="prod" data-name="Desinfectantes de superficies"><h3 class="disp">Desinfectantes de superficies</h3><p>Base de amonios cuaternarios.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
-<article class="prod" data-name="Desinfectantes clorados"><h3 class="disp">Desinfectantes clorados</h3><p>Para limpieza y desinfección profunda.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
-<article class="prod" data-name="Desinfectantes con peróxido"><h3 class="disp">Desinfectantes con peróxido</h3><p>Alternativa de amplio espectro.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
-<article class="prod" data-name="Alcohol desinfectante"><h3 class="disp">Alcohol desinfectante</h3><p>Para superficies y equipos.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
-<article class="prod" data-name="Ácido láctico y ácido peracético"><h3 class="disp">Ácido láctico y ácido peracético</h3><p>Línea para industria alimentaria.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
-<article class="prod" data-name="Productos para cocinas HACCP"><h3 class="disp">Productos para cocinas HACCP</h3><p>Limpieza y sanitización de cocinas profesionales.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
-<article class="prod" data-name="Productos para baños"><h3 class="disp">Productos para baños</h3><p>Limpieza y desinfección de sanitarios.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
-<article class="prod" data-name="Línea Sanify"><h3 class="disp">Línea Sanify</h3><p>Limpieza e higiene profesional.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
-<article class="prod" data-name="Desinfectantes para consultorios odontológicos"><h3 class="disp">Desinfectantes para consultorios odontológicos</h3><p>Para instrumental y superficies de consultorio.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
+<article class="prod rv" data-name="Desinfectantes de superficies"><h3 class="disp">Desinfectantes de superficies</h3><p>Base de amonios cuaternarios.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
+<article class="prod rv" data-name="Desinfectantes clorados"><h3 class="disp">Desinfectantes clorados</h3><p>Para limpieza y desinfección profunda.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
+<article class="prod rv" data-name="Desinfectantes con peróxido"><h3 class="disp">Desinfectantes con peróxido</h3><p>Alternativa de amplio espectro.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
+<article class="prod rv" data-name="Alcohol desinfectante"><h3 class="disp">Alcohol desinfectante</h3><p>Para superficies y equipos.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
+<article class="prod rv" data-name="Ácido láctico y ácido peracético"><h3 class="disp">Ácido láctico y ácido peracético</h3><p>Línea para industria alimentaria.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
+<article class="prod rv" data-name="Productos para cocinas HACCP"><h3 class="disp">Productos para cocinas HACCP</h3><p>Limpieza y sanitización de cocinas profesionales.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
+<article class="prod rv" data-name="Productos para baños"><h3 class="disp">Productos para baños</h3><p>Limpieza y desinfección de sanitarios.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
+<article class="prod rv" data-name="Línea Sanify"><h3 class="disp">Línea Sanify</h3><p>Limpieza e higiene profesional.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
+<article class="prod rv" data-name="Desinfectantes para consultorios odontológicos"><h3 class="disp">Desinfectantes para consultorios odontológicos</h3><p>Para instrumental y superficies de consultorio.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
 </div>
 </section>
 <section class="cat wrap" id="zero" aria-labelledby="h-zero">
 <div class="cat-head"><span class="num" aria-hidden="true">02</span><h2 class="disp" id="h-zero">Línea Zero</h2><p>Limpieza profesional biodegradable.</p></div>
 <div class="grid g3">
-<article class="prod" data-name="Desengrasante Zero"><h3 class="disp">Desengrasante Zero</h3><p>Biodegradable.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
-<article class="prod" data-name="Multiusos Zero"><h3 class="disp">Multiusos Zero</h3><p>Biodegradable.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
-<article class="prod" data-name="Antisarro Zero"><h3 class="disp">Antisarro Zero</h3><p>Biodegradable.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
-<article class="prod" data-name="Limpiapisos Zero"><h3 class="disp">Limpiapisos Zero</h3><p>Biodegradable.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
+<article class="prod rv" data-name="Desengrasante Zero"><h3 class="disp">Desengrasante Zero</h3><p>Biodegradable.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
+<article class="prod rv" data-name="Multiusos Zero"><h3 class="disp">Multiusos Zero</h3><p>Biodegradable.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
+<article class="prod rv" data-name="Antisarro Zero"><h3 class="disp">Antisarro Zero</h3><p>Biodegradable.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
+<article class="prod rv" data-name="Limpiapisos Zero"><h3 class="disp">Limpiapisos Zero</h3><p>Biodegradable.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
 </div>
 </section>
 <section class="cat wrap" id="manos" aria-labelledby="h-manos">
 <div class="cat-head"><span class="num" aria-hidden="true">03</span><h2 class="disp" id="h-manos">Higiene de manos</h2><p>Alcohol en gel, jabón y dispensadores.</p></div>
 <div class="grid g3">
-<article class="prod" data-name="Alcohol en gel"><h3 class="disp">Alcohol en gel</h3><p>Para higiene de manos.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
-<article class="prod" data-name="Jabón desinfectante"><h3 class="disp">Jabón desinfectante</h3><p>Para uso institucional.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
-<article class="prod" data-name="Dispensadores de jabón"><h3 class="disp">Dispensadores de jabón</h3><p>Con servicio de instalación y mantenimiento.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
-<article class="prod" data-name="Dispensador Non Touch"><h3 class="disp">Dispensador Non Touch</h3><p>Para toalla en rollo, sin contacto.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
+<article class="prod rv" data-name="Alcohol en gel"><h3 class="disp">Alcohol en gel</h3><p>Para higiene de manos.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
+<article class="prod rv" data-name="Jabón desinfectante"><h3 class="disp">Jabón desinfectante</h3><p>Para uso institucional.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
+<article class="prod rv" data-name="Dispensadores de jabón"><h3 class="disp">Dispensadores de jabón</h3><p>Con servicio de instalación y mantenimiento.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
+<article class="prod rv" data-name="Dispensador Non Touch"><h3 class="disp">Dispensador Non Touch</h3><p>Para toalla en rollo, sin contacto.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
 </div>
 </section>
 <section class="cat wrap" id="papel" aria-labelledby="h-papel">
 <div class="cat-head"><span class="num" aria-hidden="true">04</span><h2 class="disp" id="h-papel">Papel higiénico y secado</h2><p>Para baños y cocinas de uso institucional.</p></div>
 <div class="grid g3">
-<article class="prod" data-name="Papel higiénico jumbo"><h3 class="disp">Papel higiénico jumbo</h3><p>Rollo de gran formato.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
-<article class="prod" data-name="Bobinas de secado"><h3 class="disp">Bobinas de secado</h3><p>Para dispensadores de toalla en rollo.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
+<article class="prod rv" data-name="Papel higiénico jumbo"><h3 class="disp">Papel higiénico jumbo</h3><p>Rollo de gran formato.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
+<article class="prod rv" data-name="Bobinas de secado"><h3 class="disp">Bobinas de secado</h3><p>Para dispensadores de toalla en rollo.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
 </div>
 </section>
 <section class="cat wrap" id="proteccion" aria-labelledby="h-proteccion">
 <div class="cat-head"><span class="num" aria-hidden="true">05</span><h2 class="disp" id="h-proteccion">Protección personal</h2><p>Para trabajo de limpieza, salud e industria.</p></div>
 <div class="grid g3">
-<article class="prod" data-name="Barbijos 3 capas"><h3 class="disp">Barbijos 3 capas</h3><p>Línea Elite.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
-<article class="prod" data-name="Máscaras faciales"><h3 class="disp">Máscaras faciales</h3><p>Protección facial.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
-<article class="prod" data-name="Guantes de látex"><h3 class="disp">Guantes de látex</h3><p>Descartables.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
-<article class="prod" data-name="Guantes de nitrilo"><h3 class="disp">Guantes de nitrilo</h3><p>Descartables.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
+<article class="prod rv" data-name="Barbijos 3 capas"><h3 class="disp">Barbijos 3 capas</h3><p>Línea Elite.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
+<article class="prod rv" data-name="Máscaras faciales"><h3 class="disp">Máscaras faciales</h3><p>Protección facial.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
+<article class="prod rv" data-name="Guantes de látex"><h3 class="disp">Guantes de látex</h3><p>Descartables.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
+<article class="prod rv" data-name="Guantes de nitrilo"><h3 class="disp">Guantes de nitrilo</h3><p>Descartables.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
 </div>
 </section>
 <section class="cat wrap" id="sistemas" aria-labelledby="h-sistemas">
 <div class="cat-head"><span class="num" aria-hidden="true">06</span><h2 class="disp" id="h-sistemas">Equipos y accesorios</h2><p>Sistemas de limpieza profesional y accesorios.</p></div>
 <div class="grid g3">
-<article class="prod" data-name="Sistema DUMP"><h3 class="disp">Sistema DUMP</h3><p>Sistema de limpieza profesional.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
-<article class="prod" data-name="Baldes de limpieza"><h3 class="disp">Baldes de limpieza</h3><p>Para uso profesional.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
+<article class="prod rv" data-name="Sistema DUMP"><h3 class="disp">Sistema DUMP</h3><p>Sistema de limpieza profesional.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
+<article class="prod rv" data-name="Baldes de limpieza"><h3 class="disp">Baldes de limpieza</h3><p>Para uso profesional.</p><button type="button" aria-pressed="false">Agregar a mi consulta</button></article>
 </div>
 </section>
 <section class="wrap sec" style="padding-top:56px"><div class="card" style="max-width:760px"><h2 class="disp" style="font-size:44px">¿No encontrás lo que buscás?</h2><p>Contanos qué necesitás limpiar o desinfectar y te recomendamos el producto.</p><a class="btn btn-green" href="https://wa.me/5492644607864?text=Hola%20ODD%20Distribuciones%2C%20quiero%20hacer%20una%20consulta." rel="noopener" style="align-self:flex-start">Escribinos por WhatsApp</a></div></section>
 </main>
-<footer class="contact" id="contacto">
+<footer class="contact" id="contacto" data-rail="Contacto" data-dark>
 <div class="wrap">
 <p class="mono eyebrow g" style="margin:0 0 12px">// 07 · Contacto</p>
 <h2 class="disp big">Hablemos de tu higiene.</h2>
@@ -130,5 +136,6 @@
 </div>
 <a class="wa" id="wa-float" href="#" rel="noopener" aria-label="Escribinos por WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
 <script src="/js/main.js" defer></script>
+<script src="/js/intro.js" defer></script>
 </body>
 </html>

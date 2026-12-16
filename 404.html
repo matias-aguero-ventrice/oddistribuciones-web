@@ -25,6 +25,11 @@
 </head>
 <body data-wa="5492644607864">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B4E9A"/><stop offset="1" stop-color="#0A2347"/></linearGradient>
+<linearGradient id="gW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#CFE3F2"/></linearGradient>
+<pattern id="grime" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#3A3424"/><circle cx="3" cy="4" r="2" fill="#5C5034"/><circle cx="10" cy="9" r="2.6" fill="#2A251A"/><circle cx="11" cy="2" r="1" fill="#6E6040"/></pattern>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="rgba(59,169,201,.35)"/></pattern>
 <symbol id="i-drop" viewBox="0 0 48 48"><path d="M24 6C24 6 10 22 10 31a14 14 0 0 0 28 0C38 22 24 6 24 6Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 32a6 6 0 0 0 6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
 <symbol id="i-leaf" viewBox="0 0 48 48"><path d="M10 38C10 18 22 8 40 8c0 18-10 30-28 30Z M10 38 26 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></symbol>
 <symbol id="i-soap" viewBox="0 0 48 48"><path d="M18 20h12a2 2 0 0 1 2 2v16a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4V22a2 2 0 0 1 2-2Z M21 20v-6h6v6 M21 14V9h9v3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></symbol>
@@ -43,6 +48,7 @@
 <a href="/catalogo">Catálogo</a><a href="/#comprar">Cómo comprar</a><a href="/#nosotros">Nosotros</a><a href="/#contacto">Contacto</a>
 </nav>
 <a class="btn btn-green" href="/catalogo">Pedir cotización</a>
+<i class="hp" aria-hidden="true"></i>
 <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
 </div>
 </header>
@@ -58,5 +64,6 @@
 </div>
 <a class="wa" id="wa-float" href="#" rel="noopener" aria-label="Escribinos por WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
 <script src="/js/main.js" defer></script>
+<script src="/js/intro.js" defer></script>
 </body>
 </html>
