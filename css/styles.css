@@ -321,3 +321,27 @@ body.in-intro .wa{opacity:0;pointer-events:none}
   html:not(.js-intro) #escena-0{padding-top:32px}
 }
 @media(min-width:1001px){#escena-3 .scene-bg video{object-position:70% 15%}}
+
+/* ---- Regla 60/30/10: 60 % claro (fondo), 30 % azul de marca, 10 % verde de acento ---- */
+.tape-wrap{background:var(--green);border-top:0}
+.tape{color:var(--ink);font-weight:500}
+.step .sbar,.step:nth-child(n+3) .sbar{background:var(--green)}
+.card .num,.step .n,.cat-head .num{color:var(--navy)}
+.card .num::after,.step .n::after,.cat-head .num::after{content:".";color:var(--green)}
+.card .more{color:var(--navy);text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:3px;text-underline-offset:5px}
+summary::after{content:"+";width:34px;height:34px;flex:none;border-radius:50%;background:var(--green);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:26px;line-height:1}
+.catnav a:hover{background:var(--green);border-color:var(--green);color:var(--ink)}
+/* en celular, escenas más compactas para no cargar de azul la página */
+@media(max-width:760px){
+  html:not(.js-intro) .scene{padding-block:40px}
+  html:not(.js-intro) .scene .spec{display:none}
+  html:not(.js-intro) .vis{height:22svh;max-height:22svh}
+  html:not(.js-intro) .has-bg .scene-bg{aspect-ratio:16/9}
+}
+/* Nosotros: bloque de acento verde */
+.accent{background:var(--green);color:var(--ink);position:relative}
+.accent .eyebrow{color:var(--navy-2)}
+.accent .u{color:var(--navy-2);text-decoration:underline;text-decoration-thickness:6px;text-decoration-color:#fff;text-underline-offset:8px}
+.accent .feat{border-top-color:var(--ink)}
+.accent .feat .l{color:var(--navy-2)}
+.accent .feat p{color:#14304F}
