@@ -394,3 +394,18 @@ body.has-bar{padding-bottom:110px}
   #comprar .step .n{font-size:56px} #comprar .step h3{font-size:24px} #comprar .step p{font-size:14px}
   .feat .l{font-size:48px} .feat h3{font-size:28px}
 }
+/* Catálogo en celular: filas compactas con botón redondo + / ✓ */
+@media(max-width:640px){
+  .page-hero .corner{display:none}
+  .cat .grid{gap:10px}
+  .prod{display:grid;grid-template-columns:minmax(0,1fr) 48px;grid-template-rows:auto auto;column-gap:14px;row-gap:4px;align-items:center;padding:14px 14px 14px 18px;border-radius:14px}
+  .prod h3{font-size:24px;grid-column:1;line-height:1}
+  .prod p{grid-column:1;font-size:14px}
+  .prod button{grid-column:2;grid-row:1/span 2;margin:0;width:48px;height:48px;min-height:0;padding:0;border-radius:50%;font-size:0;display:flex;align-items:center;justify-content:center}
+  .prod button::before{content:"+";font-size:28px;line-height:1;font-weight:500}
+  .prod.on button::before{content:"✓";font-size:22px;font-weight:700}
+  .prod.on{box-shadow:0 0 0 3px rgba(128,192,64,.35)}
+  .bar{padding:12px 14px} .bar .btn{min-height:44px;padding:0 18px}
+}
+@media(max-width:640px){.page-cat .wa{right:auto;left:16px}}
+@media(max-width:640px){.cat-head .num{font-size:64px}.cat-head{gap:6px 16px;margin-bottom:16px}.cat{padding-block:36px 4px}}
