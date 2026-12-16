@@ -434,6 +434,6 @@ body.has-bar{padding-bottom:110px}
 /* portada en celular: círculo del logo más grande para que se lea */
 @media(max-width:760px){html:not(.js-intro) #escena-0 .vis{height:25svh;max-height:25svh}}
 
-/* logo real en el encabezado: placa blanca para respetar los colores originales */
-.logo{display:inline-flex;align-items:center;background:#fff;border-radius:10px;padding:4px 10px;height:50px;box-sizing:border-box;flex-direction:row;box-shadow:0 0 0 1px rgba(59,169,201,.35)}
-.logo img{display:block;height:42px;width:auto}
+/* logo real en el encabezado: versión para fondo oscuro (azul aclarado 10%) */
+.logo{display:inline-flex;align-items:center;height:50px;flex-direction:row}
+.logo img{display:block;height:46px;width:auto}
