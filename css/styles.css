@@ -364,3 +364,16 @@ summary::after{content:"+";width:34px;height:34px;flex:none;border-radius:50%;ba
 .hero-stats span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--on-dark)}
 
 body.has-bar{padding-bottom:110px}
+/* Página principal en compu: encabezado del catálogo en dos columnas, tarjetas de eventos y menú de escenas legible */
+.sec-head{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.sec-head .h2,.sec-head .sub{margin:0}
+@media(max-width:900px){.sec-head{grid-template-columns:minmax(0,1fr)}}
+.events{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ev{border-radius:20px;padding:28px 24px;display:flex;flex-direction:column;gap:10px;min-height:260px;justify-content:flex-end;background:var(--navy);color:#fff;transform:rotate(-1.5deg)}
+.ev.g{background:var(--green);color:var(--ink);transform:rotate(1.5deg);margin-top:28px}
+.ev span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--green)} .ev.g span{color:var(--navy-2)}
+.ev h3{font-size:clamp(28px,2.6vw,38px);line-height:.95}
+.ev p{margin:0;font-size:15px;line-height:1.5;color:var(--on-dark)} .ev.g p{color:#14304F}
+@media(max-width:640px){.events{grid-template-columns:minmax(0,1fr)}.ev{min-height:0;transform:none}.ev.g{margin-top:0;transform:none}}
+.js-intro .scene-nav{background:rgba(6,22,49,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:999px;padding:2px 8px}
+.sec-head .h2{max-width:none}
