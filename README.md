@@ -27,6 +27,14 @@ Cada escena tiene un dibujo SVG dentro de `<div class="vis">`. Para usar imágen
 <img src="/img/escena-01.jpg" alt="" width="1200" height="1200" loading="lazy">
 ```
 
+Para usar un video de fondo en una escena (como la 01), poné en `video/` los archivos `escena-0N.mp4`, `escena-0N.webm` y `escena-0N.jpg` (imagen fija),
+y pasale el nombre al armar la escena. El video se reproduce solo mientras esa escena está activa.
+Comprimir así (sin audio, 1280 px):
+
+```bash
+ffmpeg -i original.mp4 -an -vf scale=1280:-2 -c:v libx264 -crf 25 -preset slow -pix_fmt yuv420p -movflags +faststart video/escena-0N.mp4
+```
+
 Recomendado: imágenes cuadradas de 1200 px, fondo azul oscuro, en JPEG o WebP de menos de 250 KB.
 Con movimiento reducido activado en el sistema, las escenas se muestran apiladas y sin animación.
 

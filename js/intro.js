@@ -54,6 +54,8 @@
         s.setAttribute('aria-hidden', on ? 'false' : 'true');
         if ('inert' in s) s.inert = !on;
         if (!on) s.style.setProperty('--t', k < i ? 1 : 0);
+        var v = s.querySelector('video');
+        if (v) { if (on) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } else { v.pause(); } }
       });
       navBtns.forEach(function (b, k) { b.setAttribute('aria-current', k === i ? 'true' : 'false'); });
       if (countEl) countEl.textContent = (i < 10 ? '0' : '') + i;
