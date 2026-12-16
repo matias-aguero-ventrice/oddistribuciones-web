@@ -25,9 +25,11 @@
     // Sin movimiento: pausar animaciones SVG (SMIL) y dejar escenas apiladas
     Array.prototype.forEach.call(intro.querySelectorAll('svg'), function (s) { if (s.pauseAnimations) s.pauseAnimations(); });
   }
+  function tuck() { if (header) intro.style.marginTop = -header.offsetHeight + 'px'; }
   if (introOn) {
     root.classList.add('js-intro');
     intro.style.setProperty('--n', scenes.length);
+    tuck(); window.addEventListener('resize', tuck);
   }
 
   function introRange() {
@@ -82,28 +84,26 @@
       W = canvas.clientWidth; H = canvas.clientHeight;
       canvas.width = W * dpr; canvas.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var n = W < 700 ? 22 : 42;
+      var n = W < 700 ? 4 : 8;
       bubbles = [];
       for (var k = 0; k < n; k++) bubbles.push(spawn(true));
     };
     var spawn = function (anywhere) {
-      return { x: Math.random() * W, y: anywhere ? Math.random() * H : H + 20, r: 2 + Math.random() * 14,
-        v: 0.25 + Math.random() * 0.7, w: Math.random() * Math.PI * 2, g: Math.random() < 0.5 };
+      return { x: Math.random() * W, y: anywhere ? Math.random() * H : H + 20, r: 5 + Math.random() * 9,
+        v: 0.12 + Math.random() * 0.25, w: Math.random() * Math.PI * 2, g: Math.random() < 0.5 };
     };
     var frame = function () {
       if (fx.active) {
         var dy = Math.abs(window.scrollY - lastY); lastY = window.scrollY;
-        boost = boost * 0.9 + Math.min(dy, 80) * 0.06;
+        boost = boost * 0.9 + Math.min(dy, 80) * 0.015;
         ctx.clearRect(0, 0, W, H);
         for (var k = 0; k < bubbles.length; k++) {
           var b = bubbles[k];
           b.y -= b.v * (1 + boost); b.w += 0.02; b.x += Math.sin(b.w) * 0.3;
           if (b.y < -30) bubbles[k] = b = spawn(false);
           ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-          ctx.strokeStyle = b.g ? 'rgba(128,192,64,.45)' : 'rgba(59,169,201,.5)';
-          ctx.lineWidth = 1.5; ctx.stroke();
-          ctx.beginPath(); ctx.arc(b.x - b.r * 0.35, b.y - b.r * 0.35, b.r * 0.25, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fill();
+          ctx.strokeStyle = b.g ? 'rgba(128,192,64,.22)' : 'rgba(59,169,201,.25)';
+          ctx.lineWidth = 1; ctx.stroke();
         }
       }
       requestAnimationFrame(frame);
