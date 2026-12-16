@@ -409,3 +409,11 @@ body.has-bar{padding-bottom:110px}
 }
 @media(max-width:640px){.page-cat .wa{right:auto;left:16px}}
 @media(max-width:640px){.cat-head .num{font-size:64px}.cat-head{gap:6px 16px;margin-bottom:16px}.cat{padding-block:36px 4px}}
+/* Página 404 */
+.nf{min-height:calc(100vh - 78px);min-height:calc(100svh - 78px);display:flex;align-items:center;position:relative;overflow:hidden}
+.nf-n{position:absolute;right:-.04em;bottom:-.16em;font-family:var(--disp);font-weight:900;font-size:clamp(200px,34vw,520px);line-height:1;color:transparent;-webkit-text-stroke:2px rgba(59,169,201,.22);pointer-events:none;user-select:none}
+.nf-t{margin:20px 0 0;max-width:560px;color:var(--on-dark);font-size:19px;line-height:1.55}
+.nf-cats{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px;max-width:760px}
+.nf-cats a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid rgba(211,224,236,.3);border-radius:999px;color:#fff;text-decoration:none;font-size:15px;font-weight:600}
+.nf-cats a:hover{border-color:var(--green);color:var(--green)}
+@media(max-width:640px){.nf-t{font-size:16px}.nf-cats{margin-top:28px}}
