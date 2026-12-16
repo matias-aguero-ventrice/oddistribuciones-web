@@ -14,7 +14,7 @@ body{margin:0;background:var(--paper);color:var(--text);font-family:var(--body);
 img,svg{max-width:100%}
 a{color:inherit}
 button{font-family:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:4px}
+:focus-visible{outline:3px solid #2060A0;outline-offset:3px;border-radius:4px}
 .skip{position:absolute;left:-999px;top:8px;background:var(--green);color:var(--ink);padding:10px 16px;border-radius:8px;font-weight:700;z-index:100}
 .skip:focus{left:8px}
 .disp{font-family:var(--disp);text-transform:uppercase;line-height:.9;letter-spacing:-.01em;margin:0;font-weight:900;text-wrap:balance}
@@ -73,7 +73,7 @@ section{scroll-margin-top:80px}
 .card{background:#fff;border:2px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px;transition:transform .25s,box-shadow .25s,border-color .25s;text-decoration:none}
 a.card:hover,.card.link:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(10,35,71,.14);border-color:var(--aqua)}
 .card .top{display:flex;justify-content:space-between;align-items:flex-start}
-.card .num{font-family:var(--disp);font-size:88px;line-height:.85;color:var(--blue);font-weight:900}
+.card .num{font-variant-numeric:tabular-nums;font-family:var(--disp);font-size:88px;line-height:.85;color:var(--blue);font-weight:900}
 .tag{background:var(--mist);border-radius:6px;padding:6px 10px;color:var(--muted)}
 .icon{width:100%;aspect-ratio:16/9;border-radius:14px;background:linear-gradient(135deg,#DCEBF7,#EAF6E0);display:flex;align-items:center;justify-content:center;color:var(--blue)}
 .icon svg{width:96px;height:96px}
@@ -117,7 +117,7 @@ details p{margin:14px 0 0;line-height:1.6;color:var(--muted)}
 .catnav a:hover{background:var(--navy);color:#fff}
 .cat{padding-block:48px 8px}
 .cat-head{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
-.cat-head .num{font-family:var(--disp);font-size:96px;line-height:.8;color:var(--blue);font-weight:900}
+.cat-head .num{font-variant-numeric:tabular-nums;font-family:var(--disp);font-size:96px;line-height:.8;color:var(--blue);font-weight:900}
 .cat-head h2{font-size:clamp(40px,5vw,72px)}
 .cat-head p{flex-basis:100%;margin:0;color:var(--muted);max-width:640px}
 .prod{background:#fff;border:2px solid var(--line);border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,box-shadow .2s}
@@ -240,7 +240,7 @@ body.has-bar .wa{opacity:0;pointer-events:none}
 /* ---- Pulido general ---- */
 .hp{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--green);transform-origin:left;transform:scaleX(var(--sp,0))}
 .card,.prod{position:relative}
-.card::before,.card::after,.prod::before,.prod::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--green);opacity:0;transition:opacity .25s,inset .25s;pointer-events:none}
+.card::before,.card::after,.prod::before,.prod::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--green);opacity:0;transition:opacity .25s;pointer-events:none}
 .card::before,.prod::before{left:-2px;top:-2px;border-right:0;border-bottom:0;border-top-left-radius:22px}
 .card::after,.prod::after{right:-2px;bottom:-2px;border-left:0;border-top:0;border-bottom-right-radius:22px}
 a.card:hover::before,a.card:hover::after,.prod:hover::before,.prod:hover::after{opacity:1}
@@ -359,8 +359,8 @@ summary::after{content:"+";width:34px;height:34px;flex:none;border-radius:50%;ba
 /* Catálogo: categoría activa, resumen en la portada y espacio para la barra de consulta */
 .catnav a[aria-current="true"]{background:var(--navy);color:#fff}
 .hero-stats{display:flex;gap:clamp(20px,3vw,44px);margin-top:36px}
-.hero-stats div{display:flex;flex-direction:column;gap:6px;padding-left:16px;border-left:3px solid var(--green)}
-.hero-stats b{font-family:var(--disp);font-weight:900;font-size:clamp(44px,5vw,72px);line-height:.85;color:#fff}
+.hero-stats div{display:flex;flex-direction:column;gap:6px}
+.hero-stats b{font-variant-numeric:tabular-nums;font-family:var(--disp);font-weight:900;font-size:clamp(44px,5vw,72px);line-height:.85;color:#fff}
 .hero-stats span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--on-dark)}
 
 body.has-bar{padding-bottom:110px}
@@ -437,3 +437,11 @@ body.has-bar{padding-bottom:110px}
 /* logo real en el encabezado: versión para fondo oscuro (azul aclarado 10%) */
 .logo{display:inline-flex;align-items:center;height:50px;flex-direction:row}
 .logo img{display:block;height:46px;width:auto}
+
+/* auditoría Hallmark: accesibilidad y detalles */
+.site-header :focus-visible,.intro :focus-visible,.page-hero :focus-visible,.dark :focus-visible,[data-dark] :focus-visible,.contact :focus-visible,footer :focus-visible,.bar :focus-visible,.wa:focus-visible{outline-color:#80C040}
+html,body{overflow-x:clip}
+h1,h2,h3,.disp{text-wrap:balance}
+.btn:active,.catnav a:active,.nf-cats a:active,.prod button:active,.wa:active{transform:translateY(1px) scale(.98)}
+.btn,.catnav a,.nf-cats a,.prod button{transition-property:background-color,color,border-color,transform;transition-duration:.15s}
+h2.eyebrow{font-family:var(--mono);font-weight:400;line-height:1.4}
