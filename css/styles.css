@@ -345,3 +345,4 @@ summary::after{content:"+";width:34px;height:34px;flex:none;border-radius:50%;ba
 .accent .feat{border-top-color:var(--ink)}
 .accent .feat .l{color:var(--navy-2)}
 .accent .feat p{color:#14304F}
+.js-intro .intro{margin-top:-78px}
