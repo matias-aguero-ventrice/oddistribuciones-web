@@ -207,17 +207,17 @@ body.has-bar .wa{opacity:0;pointer-events:none}
 .callout{font-family:var(--mono);font-size:13px;letter-spacing:.12em;fill:#D3E0EC}
 
 /* ---- Modo escenas fijas (JS + movimiento permitido) ---- */
-.js-intro .intro{height:calc(var(--n) * 88vh + 100vh)}
+.js-intro .intro{height:calc(var(--n) * 55vh + 100vh)}
 .js-intro .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .js-intro .fx,.js-intro .hud{display:block}
-.js-intro .scene{position:absolute;inset:0;padding:0;display:flex;align-items:center;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility .7s}
+.js-intro .scene{position:absolute;inset:0;padding:0;display:flex;align-items:center;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s}
 .js-intro .scene.on{opacity:1;visibility:visible}
 .js-intro .scene-grid{padding-top:136px;padding-bottom:96px;height:100%;max-height:100%}
 .js-intro .txt{gap:clamp(12px,2.2vh,20px)}
-.js-intro .scene .txt>*{opacity:0;transform:translateY(36px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.js-intro .scene .txt>*{opacity:0;transform:translateY(24px);transition:opacity .4s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
 .js-intro .scene.on .txt>*{opacity:1;transform:none}
-.js-intro .scene.on .txt>*:nth-child(2){transition-delay:.08s}.js-intro .scene.on .txt>*:nth-child(3){transition-delay:.16s}
-.js-intro .scene.on .txt>*:nth-child(4){transition-delay:.24s}.js-intro .scene.on .txt>*:nth-child(5){transition-delay:.32s}
+.js-intro .scene.on .txt>*:nth-child(2){transition-delay:.04s}.js-intro .scene.on .txt>*:nth-child(3){transition-delay:.08s}
+.js-intro .scene.on .txt>*:nth-child(4){transition-delay:.12s}.js-intro .scene.on .txt>*:nth-child(5){transition-delay:.16s}
 .js-intro .vis{transform:translateY(calc((.5 - var(--t,.5)) * 60px)) scale(calc(1.08 - var(--t,0) * .1));transition:transform .2s linear}
 .hud-top,.hud-bot{position:absolute;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .hud-top{top:84px} .hud-bot{bottom:20px}
@@ -273,7 +273,6 @@ a.card:hover .icon svg{transform:translateY(-6px) rotate(-4deg)}
   .js-intro .txt{gap:14px}
   .vis{max-height:30svh;height:30svh}
   .hud-bot .skip-intro{font-size:11px}
-  .js-intro .intro{height:calc(var(--n) * 75vh + 100vh)}
 }
 @media(prefers-reduced-motion:reduce){
   .vis::before,.mist circle,.orbit,.drop,.ripple,.press,.float,.dash,.cue i{animation:none}
@@ -309,3 +308,15 @@ body.in-intro .wa{opacity:0;pointer-events:none}
   .scene-bg::after{background:linear-gradient(180deg,rgba(6,22,49,.55) 0%,transparent 26%,transparent 62%,rgba(6,22,49,1) 100%)}
 }
 .scene-nav button,.hud-bot .mono{text-shadow:0 1px 10px rgba(6,22,49,.95),0 0 2px rgba(6,22,49,.9)}
+
+/* Celular: escenas apiladas con scroll natural; video arriba a ancho completo */
+@media(max-width:760px){
+  html:not(.js-intro) .scene{padding-block:56px}
+  html:not(.js-intro) .scene+.scene{border-top:1px solid rgba(211,224,236,.08)}
+  html:not(.js-intro) .has-bg{padding-top:0}
+  html:not(.js-intro) .has-bg .scene-bg{position:relative;inset:auto;height:auto;aspect-ratio:3/2}
+  html:not(.js-intro) .has-bg .scene-bg video{object-position:60% 50%;transform:none}
+  html:not(.js-intro) .has-bg .scene-bg::after{background:linear-gradient(180deg,transparent 55%,rgba(6,22,49,1) 100%)}
+  html:not(.js-intro) .has-bg .scene-grid{margin-top:-8px}
+  html:not(.js-intro) #escena-0{padding-top:32px}
+}

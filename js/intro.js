@@ -19,17 +19,48 @@
   var countEl = intro && intro.querySelector('.count b');
   var sweep = intro && intro.querySelector('.sweep');
   var current = -1;
+  var fx = { active: false };
   var introOn = !!(intro && stage && scenes.length && !reduce);
 
   if (intro && reduce) {
     // Sin movimiento: pausar animaciones SVG (SMIL) y dejar escenas apiladas
     Array.prototype.forEach.call(intro.querySelectorAll('svg'), function (s) { if (s.pauseAnimations) s.pauseAnimations(); });
   }
-  function tuck() { if (header) intro.style.marginTop = -header.offsetHeight + 'px'; }
-  if (introOn) {
-    root.classList.add('js-intro');
-    intro.style.setProperty('--n', scenes.length);
-    tuck(); window.addEventListener('resize', tuck);
+  // Escenas fijas solo en pantallas anchas; en celular, secciones normales con scroll natural
+  var canPin = introOn;
+  var wide = window.matchMedia ? window.matchMedia('(min-width: 761px)') : { matches: true };
+  function tuck() { if (header && introOn) intro.style.marginTop = -header.offsetHeight + 'px'; }
+  function applyMode() {
+    introOn = canPin && wide.matches;
+    root.classList.toggle('js-intro', introOn);
+    if (!intro) return;
+    if (introOn) {
+      intro.style.setProperty('--n', scenes.length);
+      tuck(); current = -1;
+    } else {
+      intro.style.marginTop = '';
+      scenes.forEach(function (sc) { sc.classList.add('on'); sc.removeAttribute('aria-hidden'); if ('inert' in sc) sc.inert = false; sc.style.removeProperty('--t'); });
+      document.body.classList.remove('in-intro');
+      fx.active = false;
+    }
+    Array.prototype.forEach.call(intro.querySelectorAll('video'), function (v) { v.pause(); });
+    if (introOn) updateIntro(); else checkVideos();
+  }
+  window.addEventListener('resize', tuck);
+
+  // Videos en modo apilado: se reproducen al estar visibles
+  var vids = intro && !reduce ? Array.prototype.slice.call(intro.querySelectorAll('video')) : [];
+  var vio = null;
+  function checkVideos() { if (vio) vids.forEach(function (v) { vio.unobserve(v); vio.observe(v); }); }
+  if (vids.length && 'IntersectionObserver' in window) {
+    vio = new IntersectionObserver(function (entries) {
+      if (introOn) return;
+      entries.forEach(function (e) {
+        if (e.isIntersecting && e.intersectionRatio > 0.35) { var pr = e.target.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        else e.target.pause();
+      });
+    }, { threshold: [0, 0.35, 0.6] });
+    vids.forEach(function (v) { vio.observe(v); });
   }
 
   function introRange() {
@@ -76,7 +107,6 @@
   }
 
   // ---------- Burbujas en canvas que reaccionan al scroll ----------
-  var fx = { active: false };
   var canvas = intro && intro.querySelector('.fx');
   if (introOn && canvas && canvas.getContext) {
     var ctx = canvas.getContext('2d');
@@ -95,7 +125,7 @@
         v: 0.12 + Math.random() * 0.25, w: Math.random() * Math.PI * 2, g: Math.random() < 0.5 };
     };
     var frame = function () {
-      if (fx.active) {
+      if (fx.active && introOn) {
         var dy = Math.abs(window.scrollY - lastY); lastY = window.scrollY;
         boost = boost * 0.9 + Math.min(dy, 80) * 0.015;
         ctx.clearRect(0, 0, W, H);
@@ -156,5 +186,7 @@
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
-  headerProgress(); if (introOn) updateIntro();
+  if (wide.addEventListener) wide.addEventListener('change', applyMode); else if (wide.addListener) wide.addListener(applyMode);
+  applyMode();
+  headerProgress();
 })();
