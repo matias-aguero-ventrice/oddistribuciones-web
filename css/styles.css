@@ -417,3 +417,6 @@ body.has-bar{padding-bottom:110px}
 .nf-cats a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid rgba(211,224,236,.3);border-radius:999px;color:#fff;text-decoration:none;font-size:15px;font-weight:600}
 .nf-cats a:hover{border-color:var(--green);color:var(--green)}
 @media(max-width:640px){.nf-t{font-size:16px}.nf-cats{margin-top:28px}}
+
+/* táctil ancho (celu acostado, tablet): links del menú con área de toque de 44px */
+@media (pointer:coarse) and (min-width:761px){.nav a{padding:12px 0}}
