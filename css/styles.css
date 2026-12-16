@@ -377,3 +377,20 @@ body.has-bar{padding-bottom:110px}
 @media(max-width:640px){.events{grid-template-columns:minmax(0,1fr)}.ev{min-height:0;transform:none}.ev.g{margin-top:0;transform:none}}
 .js-intro .scene-nav{background:rgba(6,22,49,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:999px;padding:2px 8px}
 .sec-head .h2{max-width:none}
+/* Etiqueta separada del título del catálogo */
+.sec-head{margin-top:14px}
+/* Celular: tarjetas del catálogo y pasos más compactos */
+@media(max-width:640px){
+  .card{padding:20px;gap:10px}
+  .card .num{font-size:56px}
+  .card .icon{height:84px;min-height:0;aspect-ratio:auto}
+  .card .icon svg{width:40px;height:40px}
+  .card h3{font-size:30px}
+  .step .n{font-size:64px}
+  .step h3{font-size:28px}
+}
+@media(max-width:640px){
+  #comprar .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
+  #comprar .step .n{font-size:56px} #comprar .step h3{font-size:24px} #comprar .step p{font-size:14px}
+  .feat .l{font-size:48px} .feat h3{font-size:28px}
+}
