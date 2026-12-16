@@ -420,3 +420,12 @@ body.has-bar{padding-bottom:110px}
 
 /* táctil ancho (celu acostado, tablet): links del menú con área de toque de 44px */
 @media (pointer:coarse) and (min-width:761px){.nav a{padding:12px 0}}
+
+/* tablet vertical (761–960px): encabezado en una sola línea */
+.nav a,.site-header .wrap>.btn{white-space:nowrap}
+@media(min-width:761px) and (max-width:960px){
+  .site-header .wrap{gap:12px}
+  .nav{gap:16px}
+  .nav a{font-size:11px;letter-spacing:.08em}
+  .site-header .wrap>.btn{padding:0 16px;font-size:14px}
+}
