@@ -130,7 +130,7 @@
         if (!e.isIntersecting) return;
         var k = targets.indexOf(e.target);
         railLinks.forEach(function (a, j) { a.setAttribute('aria-current', j === k ? 'true' : 'false'); });
-        rail.classList.toggle('dark', e.target.hasAttribute('data-dark'));
+        rail.classList.toggle('on-dark', e.target.hasAttribute('data-dark'));
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     targets.forEach(function (t) { io.observe(t); });
