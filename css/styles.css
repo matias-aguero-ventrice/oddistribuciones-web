@@ -320,3 +320,4 @@ body.in-intro .wa{opacity:0;pointer-events:none}
   html:not(.js-intro) .has-bg .scene-grid{margin-top:-8px}
   html:not(.js-intro) #escena-0{padding-top:32px}
 }
+@media(min-width:1001px){#escena-3 .scene-bg video{object-position:70% 15%}}
