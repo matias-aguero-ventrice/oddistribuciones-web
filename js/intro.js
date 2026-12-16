@@ -165,22 +165,35 @@
           // al salir de la sección activa sin entrar en otra (p. ej. volver a la portada), limpiar la marca
           if (railLinks[k].getAttribute('aria-current') === 'true') {
             railLinks[k].setAttribute('aria-current', 'false');
-            catLinks.forEach(function (l) { if (l.getAttribute('href') === '#' + e.target.id) l.setAttribute('aria-current', 'false'); });
           }
           return;
         }
         railLinks.forEach(function (a, j) { a.setAttribute('aria-current', j === k ? 'true' : 'false'); });
         rail.classList.toggle('on-dark', e.target.hasAttribute('data-dark'));
-        // Barra de categorías del catálogo: marcar la categoría visible
-        if (catLinks.length) {
-          var on = null;
-          catLinks.forEach(function (l) { var hit = l.getAttribute('href') === '#' + e.target.id; l.setAttribute('aria-current', hit ? 'true' : 'false'); if (hit) on = l; });
-          if (on) { var box = on.parentNode; box.scrollTo({ left: on.offsetLeft - (box.clientWidth - on.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' }); }
-        }
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     targets.forEach(function (t) { io.observe(t); });
   }
+
+  // ---------- Barra de categorías del catálogo: marcar la categoría que está justo debajo de la barra ----------
+  var catSecs = catLinks.map(function (l) { return document.getElementById(l.getAttribute('href').slice(1)); });
+  var catNav = document.querySelector('.catnav'), catOn = null;
+  function catUpdate() {
+    if (!catNav) return;
+    var line = catNav.getBoundingClientRect().bottom + 48, k = -1;
+    catSecs.forEach(function (sec, j) { if (sec && sec.getBoundingClientRect().top <= line) k = j; });
+    if (k >= 0 && catSecs[k].getBoundingClientRect().bottom < line) k = -1;
+    // al final de la página, si la última categoría está a la vista, marcarla
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+      var last = catSecs[catSecs.length - 1];
+      if (last && last.getBoundingClientRect().top < window.innerHeight) k = catSecs.length - 1;
+    }
+    var on = k >= 0 ? catLinks[k] : null;
+    if (on === catOn) return; catOn = on;
+    catLinks.forEach(function (l) { l.setAttribute('aria-current', l === on ? 'true' : 'false'); });
+    if (on) { var box = on.parentNode; box.scrollTo({ left: on.offsetLeft - (box.clientWidth - on.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' }); }
+  }
+  if (catLinks.length) { window.addEventListener('scroll', catUpdate, { passive: true }); window.addEventListener('resize', catUpdate); catUpdate(); }
 
   // ---------- Aparición al hacer scroll ----------
   var rv = document.querySelectorAll('.rv');
