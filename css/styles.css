@@ -356,3 +356,11 @@ summary::after{content:"+";width:34px;height:34px;flex:none;border-radius:50%;ba
   .contact dd a{display:inline-flex;align-items:center;min-height:44px}
   .cat-head h2{flex-basis:100%}
 }
+/* Catálogo: categoría activa, resumen en la portada y espacio para la barra de consulta */
+.catnav a[aria-current="true"]{background:var(--navy);color:#fff}
+.hero-stats{display:flex;gap:clamp(20px,3vw,44px);margin-top:36px}
+.hero-stats div{display:flex;flex-direction:column;gap:6px;padding-left:16px;border-left:3px solid var(--green)}
+.hero-stats b{font-family:var(--disp);font-weight:900;font-size:clamp(44px,5vw,72px);line-height:.85;color:#fff}
+.hero-stats span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--on-dark)}
+
+body.has-bar{padding-bottom:110px}

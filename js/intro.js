@@ -146,6 +146,7 @@
   // ---------- Riel de secciones ----------
   var targets = Array.prototype.slice.call(document.querySelectorAll('[data-rail]'));
   var rail = null, railLinks = [];
+  var catLinks = Array.prototype.slice.call(document.querySelectorAll('.catnav a'));
   if (targets.length && 'IntersectionObserver' in window) {
     rail = document.createElement('nav');
     rail.className = 'rail'; rail.setAttribute('aria-label', 'Secciones');
@@ -159,10 +160,23 @@
     document.body.appendChild(rail);
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
         var k = targets.indexOf(e.target);
+        if (!e.isIntersecting) {
+          // al salir de la sección activa sin entrar en otra (p. ej. volver a la portada), limpiar la marca
+          if (railLinks[k].getAttribute('aria-current') === 'true') {
+            railLinks[k].setAttribute('aria-current', 'false');
+            catLinks.forEach(function (l) { if (l.getAttribute('href') === '#' + e.target.id) l.setAttribute('aria-current', 'false'); });
+          }
+          return;
+        }
         railLinks.forEach(function (a, j) { a.setAttribute('aria-current', j === k ? 'true' : 'false'); });
         rail.classList.toggle('on-dark', e.target.hasAttribute('data-dark'));
+        // Barra de categorías del catálogo: marcar la categoría visible
+        if (catLinks.length) {
+          var on = null;
+          catLinks.forEach(function (l) { var hit = l.getAttribute('href') === '#' + e.target.id; l.setAttribute('aria-current', hit ? 'true' : 'false'); if (hit) on = l; });
+          if (on) { var box = on.parentNode; box.scrollTo({ left: on.offsetLeft - (box.clientWidth - on.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' }); }
+        }
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     targets.forEach(function (t) { io.observe(t); });
