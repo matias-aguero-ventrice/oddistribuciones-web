@@ -457,9 +457,9 @@ h2.eyebrow{font-family:var(--body);font-weight:600;line-height:1.4}
   html:not(.js-intro) #escena-0 .txt{gap:12px}
 }
 /* =========================================================
-   Celular estilo tarjetas (referencia: apple.com/iphone)
+   Celular y tablet vertical estilo tarjetas (referencia: apple.com/iphone)
    ========================================================= */
-@media(max-width:760px){
+@media(max-width:1024px){
   /* 1. Videos dentro de tarjetas redondeadas */
   html:not(.js-intro) .has-bg .scene-bg{margin-inline:12px;border-radius:24px;overflow:hidden;isolation:isolate}
   html:not(.js-intro) .scene+.scene{border-top:0}
@@ -521,4 +521,19 @@ h2.eyebrow{font-family:var(--body);font-weight:600;line-height:1.4}
   summary{min-height:48px;align-items:center}
   .more-l,.card .more{display:inline-flex;align-items:center;min-height:44px}
   .contact dd a{display:inline-flex;align-items:center;min-height:44px}
+}
+/* Tablet vertical: tamaños propios del estilo tarjetas */
+@media(min-width:761px) and (max-width:1024px){
+  .js-intro .intro{border-radius:0 0 32px 32px;overflow:clip}
+  .tape-wrap{margin:20px 20px 0}
+  .accent,.mist,.contact{margin:32px 20px;border-radius:32px}
+  .contact{margin-bottom:20px}
+  .accent .wrap,.mist .wrap,.contact .wrap{padding-inline:32px}
+  .h2,.sec .h2,.accent .h2,.mist .h2{font-size:clamp(44px,6.5vw,60px)!important}
+  .contact .big{font-size:clamp(56px,8vw,80px)}
+  .sec{padding-block:72px}
+  #catalogo .card{flex:0 0 44%}
+  .accent .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #comprar .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  #comprar .step{padding:20px}
 }
