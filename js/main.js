@@ -81,5 +81,38 @@
     }, { passive: true });
   }
 
+  // Carrusel del catálogo (celular y tablet): puntitos tocables que siguen el deslizamiento
+  var car = document.querySelector('#catalogo .grid');
+  if (car) {
+    var cards = [].slice.call(car.querySelectorAll('.card'));
+    var dots = document.createElement('div');
+    dots.className = 'car-dots';
+    dots.setAttribute('role', 'group');
+    dots.setAttribute('aria-label', 'Categorías del catálogo');
+    cards.forEach(function (c, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Ver ' + (c.querySelector('h3') || {}).textContent);
+      b.addEventListener('click', function () {
+        car.scrollTo({ left: c.offsetLeft - car.offsetLeft - parseFloat(getComputedStyle(car).paddingLeft), behavior: 'smooth' });
+      });
+      dots.appendChild(b);
+    });
+    car.parentNode.insertBefore(dots, car.nextSibling);
+    var carTick = false;
+    var mark = function () {
+      var x = car.scrollLeft, best = 0, d = Infinity;
+      cards.forEach(function (c, i) {
+        var dd = Math.abs(c.offsetLeft - car.offsetLeft - parseFloat(getComputedStyle(car).paddingLeft) - x);
+        if (dd < d) { d = dd; best = i; }
+      });
+      if (x + car.clientWidth >= car.scrollWidth - 4) best = cards.length - 1;
+      [].forEach.call(dots.children, function (b, i) { b.setAttribute('aria-current', i === best ? 'true' : 'false'); });
+      carTick = false;
+    };
+    car.addEventListener('scroll', function () { if (!carTick) { carTick = true; requestAnimationFrame(mark); } }, { passive: true });
+    mark();
+  }
+
   render();
 })();

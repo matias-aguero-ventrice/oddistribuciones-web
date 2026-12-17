@@ -564,3 +564,19 @@ h2.eyebrow{font-family:var(--body);font-weight:600;line-height:1.4}
   .spec li{border-radius:12px}
   .accent .u{text-decoration-thickness:4px;text-underline-offset:6px}
 }
+/* Puntitos del carrusel y respuesta al tocar (celular y tablet) */
+.car-dots{display:none}
+@media(max-width:1024px){
+  .car-dots{display:flex;justify-content:center;gap:0;margin-top:8px}
+  .car-dots button{width:28px;height:44px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center}
+  .car-dots button::before{content:"";width:8px;height:8px;border-radius:4px;background:var(--line);transition:background-color .25s}
+  .car-dots button[aria-current="true"]::before{width:24px;background:var(--navy)}
+  #catalogo .row{justify-content:center}
+}
+a,button,summary{-webkit-tap-highlight-color:transparent}
+@media(hover:none){
+  .card,.faq summary,.more-l,.card .more{transition:transform .15s,opacity .15s}
+  .card:active{transform:scale(.98)}
+  .faq summary:active,.more-l:active{opacity:.6}
+}
+@media(prefers-reduced-motion:reduce){.card:active{transform:none}.car-dots button::before{transition:none}}
