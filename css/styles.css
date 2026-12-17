@@ -468,7 +468,7 @@ h2.eyebrow{font-family:var(--body);font-weight:600;line-height:1.4}
   .wave{display:none}
   .page-hero{border-radius:0 0 28px 28px}
   body{display:flow-root}
-  .tape-wrap{margin:16px 12px 0;border-radius:999px}
+  .tape-wrap{margin:16px 12px 0;border-radius:20px}
   .tape{padding:12px 0}
 
   /* 2. Secciones como tarjetas sobre el fondo claro */
