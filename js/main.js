@@ -68,8 +68,8 @@
   var wa = document.getElementById('wa-float');
   if (wa) wa.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hola ODD Distribuciones, quiero hacer una consulta.');
 
-  // Catálogo en celular: el botón flotante se esconde al bajar y vuelve al subir
-  if (wa && document.body.classList.contains('page-cat')) {
+  // Celular: el botón flotante se esconde al bajar (no tapa contenido) y vuelve al subir
+  if (wa) {
     var lastY = window.scrollY, waTick = false;
     window.addEventListener('scroll', function () {
       if (waTick) return; waTick = true;

@@ -501,7 +501,7 @@ h2.eyebrow{font-family:var(--body);font-weight:600;line-height:1.4}
 /* Catálogo en celular: WhatsApp se esconde al bajar, barra sin cortes, títulos más livianos */
 @media(max-width:760px){
   .wa{transition:opacity .2s,transform .2s}
-  body.page-cat.wa-away .wa{opacity:0;transform:translateY(12px);pointer-events:none}
+  body.wa-away .wa{opacity:0;transform:translateY(12px);pointer-events:none}
   .prod h3{font-weight:700}
   .bar .btn{white-space:nowrap}
 }
