@@ -456,3 +456,45 @@ h2.eyebrow{font-family:var(--body);font-weight:600;line-height:1.4}
   html:not(.js-intro) #escena-0 .scene-grid{gap:16px}
   html:not(.js-intro) #escena-0 .txt{gap:12px}
 }
+/* =========================================================
+   Celular estilo tarjetas (referencia: apple.com/iphone)
+   ========================================================= */
+@media(max-width:760px){
+  /* 1. Videos dentro de tarjetas redondeadas */
+  html:not(.js-intro) .has-bg .scene-bg{margin-inline:12px;border-radius:24px;overflow:hidden;isolation:isolate}
+  html:not(.js-intro) .scene+.scene{border-top:0}
+  html:not(.js-intro) .scene{padding-block:32px}
+  html:not(.js-intro) .intro{border-radius:0 0 28px 28px;overflow:hidden}
+  .wave{display:none}
+  .page-hero{border-radius:0 0 28px 28px}
+  body{display:flow-root}
+  .tape-wrap{margin:16px 12px 0;border-radius:999px}
+  .tape{padding:12px 0}
+
+  /* 2. Secciones como tarjetas sobre el fondo claro */
+  .accent,.mist,.contact{margin:24px 12px;border-radius:28px;overflow:hidden}
+  .accent{padding-block:48px 40px!important}
+  .accent .zig{display:none}
+  .accent .wrap,.mist .wrap,.contact .wrap{padding-inline:20px}
+  .accent .grid{gap:12px}
+  .accent .feat{border-top:0;background:color-mix(in srgb,var(--white) 35%,transparent);border-radius:20px;padding:20px}
+  #comprar .grid{gap:12px}
+  #comprar .step{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:16px}
+  .mist.sec{padding-block:48px}
+  .contact{margin-bottom:12px;padding-block:48px 88px}
+  .faq{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:0 20px}
+  .faq details:last-child{border-bottom:0}
+  .chips span{font-family:var(--body);text-transform:none;font-size:15px;font-weight:600;border:1px solid var(--line);background:var(--white);padding:12px 16px}
+
+  /* 3. Catálogo en carrusel horizontal */
+  #catalogo .grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(var(--gutter)*-1);padding:4px var(--gutter) 12px;scroll-padding-inline:var(--gutter);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #catalogo .grid::-webkit-scrollbar{display:none}
+  #catalogo .card{flex:0 0 80%;scroll-snap-align:start;border-width:1px}
+
+  /* 4. Más aire y títulos más livianos */
+  .sec{padding-block:56px}
+  .h2,.sec .h2,.accent .h2,.mist .h2{font-size:clamp(34px,10vw,44px)!important;font-weight:800;line-height:.95}
+  .contact .big{font-size:clamp(40px,12vw,56px)}
+  .scene h1,.scene h2{font-weight:800}
+  .card h3,.feat h3,.step h3{font-weight:700}
+}
