@@ -560,7 +560,7 @@ h2.eyebrow{font-family:var(--body);font-weight:600;line-height:1.4}
   #comprar .step .n{font-family:var(--body);font-size:32px;font-weight:800;letter-spacing:-.02em}
   #comprar .step .sbar{display:none}
   .feat .l{display:none}
-  .site-header{background:color-mix(in srgb,var(--ink) 78%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+  .site-header{background:color-mix(in srgb,var(--ink) 94%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
   .spec li{border-radius:12px}
   .accent .u{text-decoration-thickness:4px;text-underline-offset:6px}
 }
