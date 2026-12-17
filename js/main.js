@@ -68,5 +68,18 @@
   var wa = document.getElementById('wa-float');
   if (wa) wa.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hola ODD Distribuciones, quiero hacer una consulta.');
 
+  // Catálogo en celular: el botón flotante se esconde al bajar y vuelve al subir
+  if (wa && document.body.classList.contains('page-cat')) {
+    var lastY = window.scrollY, waTick = false;
+    window.addEventListener('scroll', function () {
+      if (waTick) return; waTick = true;
+      requestAnimationFrame(function () {
+        var y = window.scrollY, end = y + window.innerHeight >= document.documentElement.scrollHeight - 80;
+        if (Math.abs(y - lastY) > 6) { document.body.classList.toggle('wa-away', y > lastY && y > 200 && !end); lastY = y; }
+        waTick = false;
+      });
+    }, { passive: true });
+  }
+
   render();
 })();
